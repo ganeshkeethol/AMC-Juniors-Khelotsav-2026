@@ -141,8 +141,8 @@ function renderGameData(response){
    // Do not trust a per-sheet Team Based flag because stray values in a sport
    // sheet should not make the Teams tab appear for individual events.
    const currentSport=norm(game && game[1]);
-   const teamBased=(currentSport === 'box cricket' || currentSport === 'basketball');
-
+   //const teamBased=(currentSport === 'box cricket' || currentSport === 'basketball');
+   const teamBased=false;
    // Rules are stored in the References spreadsheet as the Rules URL
    // for each sport. The sport API returns it as data.rulesUrl.
    // Build the document card directly from that URL.
