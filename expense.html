@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b73">
+<title>Expense Report • AMC Juniors Khelotsav 2026</title>
+<link rel="icon" type="image/jpeg" href="assets/event-logo.jpg">
+<link rel="stylesheet" href="style.css">
+<style>
+.expense-intro{max-width:1220px;margin:auto;padding:42px 22px 18px}
+.expense-panel{max-width:1220px;margin:0 auto;padding:0 22px 64px}
+.expense-card{background:#fff;border:1px solid #dbe5f2;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #17255412}
+.expense-card-head{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:linear-gradient(135deg,#f8fbff,#eef5ff);border-bottom:1px solid #e2e8f0}
+.expense-card-head h2{margin:0;color:#123b73;font:800 25px 'Baloo 2'}
+.expense-card-head p{margin:3px 0 0;color:#64748b;font-size:13px}
+.drive-button{display:inline-flex;align-items:center;justify-content:center;background:#2563eb;color:#fff;padding:11px 17px;border-radius:25px;font-weight:800;text-decoration:none}
+.expense-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.expense-link{display:flex;align-items:center;gap:14px;min-height:100px;padding:20px;background:#fff;border:1px solid #dbe5f2;border-radius:18px;box-shadow:0 8px 24px #1725540c;text-decoration:none;color:#123b73;transition:transform .18s,border-color .18s}
+.expense-link:hover{transform:translateY(-2px);border-color:#93b4e6}
+.expense-link-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;background:#edf4ff;font-size:25px}
+.expense-link strong{display:block;font-size:16px;font-weight:800}
+.expense-link small{display:block;margin-top:5px;color:#64748b;font-size:12px}
+.expense-link.pending{opacity:.68;cursor:not-allowed;background:#f8fafc}
+.drive-frame-wrap{height:min(78vh,850px);min-height:520px;background:#f8fafc}
+.drive-frame{width:100%;height:100%;border:0;display:block}
+.expense-note{margin:14px 2px 0;color:#64748b;font-size:12px;line-height:1.6}
+@media(max-width:760px){.expense-links{grid-template-columns:1fr;gap:11px}.expense-link{min-height:82px;padding:15px}.expense-intro{padding:30px 16px 14px}.expense-panel{padding:0 12px 40px}.expense-card-head{padding:16px}.expense-card-head h2{font-size:21px}.drive-frame-wrap{height:72vh;min-height:460px}.drive-button{width:100%}}
+</style>
+</head>
+<body>
+<img class="site-floating-logo" src="assets/ambience-courtyard-logo-transparent.png" alt="Ambience Courtyard" aria-hidden="true">
+<header class="subhero">
+<nav><a class="brand" href="index.html"><span>AMC Juniors Khelotsav 2026</span></a><div class="subnav-actions"><a class="back-link" href="index.html">← Home</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button></div></nav>
+<div id="mobile-menu" class="mobile-menu" hidden>
+<a href="index.html#events">🎯 Events</a><a href="index.html#schedule">📅 Schedule</a><a href="results.html">🏆 Event Results</a><a href="expense.html">💰 Expense Report</a><a href="young-achievers.html">🌟 AMC Young Achievers 2026</a><a href="qa.html">❓ Q&amp;A</a><a href="rules.html">📋 Rules &amp; Regulations</a>
+</div>
+<div class="event-hero"><div><div class="eyebrow">TRANSPARENCY • EVENT ACCOUNTS</div><h1>Expense Report</h1><p class="lead">View the Khelotsav expense records and supporting receipts stored in Google Drive.</p></div><div class="event-badge"><span>💰</span><b>Expense Report</b><small>AMC Juniors Khelotsav 2026</small></div></div>
+</header>
+<main>
+<section class="expense-intro"><div class="title"><small>EVENT FINANCIAL RECORDS</small><h2>Expense Documents</h2><p>Choose a document below to open it directly in Google Drive. No totals or calculations are displayed on this page.</p></div></section>
+<div class="expense-panel">
+  <div class="expense-links" aria-label="Expense report documents">
+    <a class="expense-link pending" data-expense-link="balanceSheet" href="#" aria-disabled="true"><span class="expense-link-icon">📊</span><span><strong>Balance Sheet</strong><small data-expense-status>Link not configured yet</small></span></a>
+    <a class="expense-link pending" data-expense-link="receipts" href="#" aria-disabled="true"><span class="expense-link-icon">📁</span><span><strong>Expense Receipts</strong><small data-expense-status>Link not configured yet</small></span></a>
+    <a class="expense-link pending" data-expense-link="expenseSheet" href="#" aria-disabled="true"><span class="expense-link-icon">📄</span><span><strong>Expense Google Sheet</strong><small data-expense-status>Link not configured yet</small></span></a>
+  </div>
+</div>
+</main>
+<footer><div class="footer-brand"><img src="assets/apartment-logo.jpg" alt="Ambience Courtyard logo"><div><b>AMC Juniors Khelotsav 2026</b><span>Ambience Courtyard</span></div></div><a href="index.html" style="color:#fff">← Back to Home</a><span>Sports • Fun • Celebration</span></footer>
+<script src="config.js"></script>
+<script>
+(function(){
+  const links = (window.CONFIG && window.CONFIG.expenseLinks) || {};
+  document.querySelectorAll('[data-expense-link]').forEach(function(card){
+    const key = card.getAttribute('data-expense-link');
+    const url = String(links[key] || '').trim();
+    const status = card.querySelector('[data-expense-status]');
+    if (url && /^https:\/\//i.test(url)) {
+      card.href = url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.classList.remove('pending');
+      card.removeAttribute('aria-disabled');
+      if (status) status.textContent = 'Open in Google Drive ↗';
+    } else {
+      card.href = '#';
+      card.classList.add('pending');
+      card.setAttribute('aria-disabled', 'true');
+      card.addEventListener('click', function(event){ event.preventDefault(); });
+      if (status) status.textContent = 'Add URL in config.js';
+    }
+  });
+})();
+</script>
+<script src="app.js"></script>
+</body></html>
